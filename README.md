@@ -8,6 +8,8 @@
 
 Zero-dependency cross-platform GPU & unified-memory guard for local AI workflows and coding agents (**Claude Code**, **Codex**, **Antigravity**).
 
+https://github.com/user-attachments/assets/2d57b6f6-c538-4a07-8914-fe60a751bd88
+
 ---
 
 ## Why `gpu-guard`?
