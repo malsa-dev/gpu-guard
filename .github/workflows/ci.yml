@@ -30,4 +30,5 @@ jobs:
         run: npm test
 
       - name: Verify CLI doctor JSON output
-        run: node -e "const { execFileSync } = require('node:child_process'); const out = JSON.parse(execFileSync(process.execPath, ['./bin/gpu-guard.mjs', 'doctor', '--json'], { encoding: 'utf8' })); if (!out.detected || !out.recommendation) process.exit(1);"
+        run: |
+          node -e "const { execFileSync } = require('node:child_process'); const out = JSON.parse(execFileSync(process.execPath, ['./bin/gpu-guard.mjs', 'doctor', '--json'], { encoding: 'utf8' })); if (!out.detected || !out.recommendation) process.exit(1);"
