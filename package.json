@@ -1,0 +1,54 @@
+{
+  "name": "@malsa-dev/gpu-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency cross-platform GPU & unified-memory guard with configurable VRAM thresholds, cold-start race protection, FIFO queuing, and coding-agent hooks.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Malsa Dev <contact@malsastudio.kro.kr>",
+  "homepage": "https://github.com/malsa-dev/gpu-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malsa-dev/gpu-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/malsa-dev/gpu-guard/issues"
+  },
+  "keywords": [
+    "gpu",
+    "vram",
+    "unified-memory",
+    "mutex",
+    "semaphore",
+    "comfyui",
+    "ollama",
+    "coding-agent",
+    "claude-code",
+    "codex",
+    "guardrails",
+    "cli"
+  ],
+  "bin": {
+    "gpu-guard": "./bin/gpu-guard.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/units-config.test.mjs test/probe.test.mjs test/adapters.test.mjs test/scheduler.test.mjs test/state.test.mjs test/cli.test.mjs",
+    "doctor": "node ./bin/gpu-guard.mjs doctor"
+  }
+}

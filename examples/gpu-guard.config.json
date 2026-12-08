@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "mode": "threshold",
+  "pool": "auto",
+  "gpuIndex": 0,
+  "engageUsedAtBytes": null,
+  "minFreeBytes": "12GB",
+  "minFreeRamBytes": "4GB",
+  "defaultNeedBytes": null,
+  "warmupMs": "10s",
+  "pollMs": "2s",
+  "unmanagedVramBytes": "2GB",
+  "adapters": {
+    "comfyui": {
+      "enabled": "auto",
+      "urls": ["http://127.0.0.1:8188"],
+      "unloadOnRelease": false,
+      "blockOnQueue": true
+    },
+    "ollama": {
+      "enabled": "auto",
+      "url": "http://127.0.0.1:11434",
+      "unloadOnRelease": false
+    }
+  },
+  "onRelease": null
+}

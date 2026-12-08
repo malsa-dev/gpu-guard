@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Run unit, stress, adapter, and multi-process E2E tests
+        run: npm test
+
+      - name: Verify CLI doctor JSON output
+        run: node -e "const { execFileSync } = require('node:child_process'); const out = JSON.parse(execFileSync(process.execPath, ['./bin/gpu-guard.mjs', 'doctor', '--json'], { encoding: 'utf8' })); if (!out.detected || !out.recommendation) process.exit(1);"
