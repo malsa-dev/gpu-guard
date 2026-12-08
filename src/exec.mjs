@@ -37,16 +37,16 @@ function isFile(p) {
 export function resolveTrustedBinary(name, { platform = process.platform, env = process.env, exists = fs.existsSync } = {}) {
   if (platform === 'win32') {
     const sysRoot = getEnvCI(env, 'SystemRoot') || getEnvCI(env, 'WINDIR') || 'C:\\Windows';
-    const sys32 = path.join(sysRoot, 'System32');
+    const sys32 = path.win32.join(sysRoot, 'System32');
     const progFiles = getEnvCI(env, 'ProgramFiles') || 'C:\\Program Files';
     const known = {
-      'reg': [path.join(sys32, 'reg.exe')],
-      'typeperf': [path.join(sys32, 'typeperf.exe')],
-      'cmd.exe': [path.join(sys32, 'cmd.exe')],
-      'powershell.exe': [path.join(sys32, 'WindowsPowerShell', 'v1.0', 'powershell.exe')],
+      'reg': [path.win32.join(sys32, 'reg.exe')],
+      'typeperf': [path.win32.join(sys32, 'typeperf.exe')],
+      'cmd.exe': [path.win32.join(sys32, 'cmd.exe')],
+      'powershell.exe': [path.win32.join(sys32, 'WindowsPowerShell', 'v1.0', 'powershell.exe')],
       'nvidia-smi': [
-        path.join(sys32, 'nvidia-smi.exe'),
-        path.join(progFiles, 'NVIDIA Corporation', 'NVSMI', 'nvidia-smi.exe'),
+        path.win32.join(sys32, 'nvidia-smi.exe'),
+        path.win32.join(progFiles, 'NVIDIA Corporation', 'NVSMI', 'nvidia-smi.exe'),
       ],
     };
     const candidates = known[name.toLowerCase()];

@@ -322,8 +322,8 @@ export async function probeProcessParents(customDeps = {}) {
   if (deps.platform === 'win32') {
     const out = await deps.exec(
       'powershell.exe',
-      ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process | ForEach-Object { $c=$_.CreationDate; "$($_.ProcessId),$($_.ParentProcessId),$(if($c){$c.ToUniversalTime().Ticks}else{\'\'})" }'],
-      3500,
+      ['-NoProfile', '-Command', 'Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate | ForEach-Object { $c=$_.CreationDate; "$($_.ProcessId),$($_.ParentProcessId),$(if($c){$c.ToUniversalTime().Ticks}else{\'\'})" }'],
+      8000,
     );
     return parseProcessTable(out);
   }
